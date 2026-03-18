@@ -1,0 +1,11 @@
+{
+  "fleetSystemApp": {
+    "VehicleStatus": {
+      "null": "",
+      "ACTIVE": "ACTIVE",
+      "IDLE": "IDLE",
+      "MAINTENANCE": "MAINTENANCE",
+      "DECOMMISSIONED": "DECOMMISSIONED"
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "annotations": {
+    "changelogDate": "20260318220557"
+  },
+  "applications": ["fleetSystem"],
+  "fields": [
+    {
+      "fieldName": "timestamp",
+      "fieldType": "Instant",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "fuelLevel",
+      "fieldType": "Double"
+    },
+    {
+      "fieldName": "engineStatus",
+      "fieldType": "Boolean"
+    },
+    {
+      "fieldName": "mileage",
+      "fieldType": "Double"
+    },
+    {
+      "fieldName": "temperature",
+      "fieldType": "Double"
+    }
+  ],
+  "name": "VehicleState",
+  "relationships": [],
+  "searchEngine": "no"
+}

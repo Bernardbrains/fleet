@@ -1,0 +1,50 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (vehicleState(); as vehicleStateRef) {
+      <div>
+        <h2 data-cy="vehicleStateDetailsHeading"><span jhiTranslate="fleetSystemApp.vehicleState.detail.title">Vehicle State</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ vehicleStateRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="fleetSystemApp.vehicleState.timestamp">Timestamp</span></dt>
+          <dd>
+            <span>{{ vehicleStateRef.timestamp | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="fleetSystemApp.vehicleState.fuelLevel">Fuel Level</span></dt>
+          <dd>
+            <span>{{ vehicleStateRef.fuelLevel }}</span>
+          </dd>
+          <dt><span jhiTranslate="fleetSystemApp.vehicleState.engineStatus">Engine Status</span></dt>
+          <dd>
+            <span>{{ vehicleStateRef.engineStatus }}</span>
+          </dd>
+          <dt><span jhiTranslate="fleetSystemApp.vehicleState.mileage">Mileage</span></dt>
+          <dd>
+            <span>{{ vehicleStateRef.mileage }}</span>
+          </dd>
+          <dt><span jhiTranslate="fleetSystemApp.vehicleState.temperature">Temperature</span></dt>
+          <dd>
+            <span>{{ vehicleStateRef.temperature }}</span>
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/vehicle-state', vehicleStateRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

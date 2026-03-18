@@ -1,0 +1,46 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (routePoint(); as routePointRef) {
+      <div>
+        <h2 data-cy="routePointDetailsHeading"><span jhiTranslate="fleetSystemApp.routePoint.detail.title">Route Point</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ routePointRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="fleetSystemApp.routePoint.sequence">Sequence</span></dt>
+          <dd>
+            <span>{{ routePointRef.sequence }}</span>
+          </dd>
+          <dt><span jhiTranslate="fleetSystemApp.routePoint.latitude">Latitude</span></dt>
+          <dd>
+            <span>{{ routePointRef.latitude }}</span>
+          </dd>
+          <dt><span jhiTranslate="fleetSystemApp.routePoint.longitude">Longitude</span></dt>
+          <dd>
+            <span>{{ routePointRef.longitude }}</span>
+          </dd>
+          <dt><span jhiTranslate="fleetSystemApp.routePoint.expectedArrivalTime">Expected Arrival Time</span></dt>
+          <dd>
+            <span>{{ routePointRef.expectedArrivalTime | formatMediumDatetime }}</span>
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/route-point', routePointRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

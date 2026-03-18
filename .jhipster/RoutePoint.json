@@ -1,0 +1,31 @@
+{
+  "annotations": {
+    "changelogDate": "20260318220357"
+  },
+  "applications": ["fleetSystem"],
+  "documentation": "=========================\\nROUTING\\n=========================",
+  "fields": [
+    {
+      "fieldName": "sequence",
+      "fieldType": "Integer",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "latitude",
+      "fieldType": "Double",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "longitude",
+      "fieldType": "Double",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "expectedArrivalTime",
+      "fieldType": "Instant"
+    }
+  ],
+  "name": "RoutePoint",
+  "relationships": [],
+  "searchEngine": "no"
+}

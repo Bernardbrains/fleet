@@ -1,0 +1,38 @@
+{
+  "annotations": {
+    "changelogDate": "20260318221257"
+  },
+  "applications": ["fleetSystem"],
+  "documentation": "=========================\\nALERTING SYSTEM\\n=========================",
+  "fields": [
+    {
+      "fieldName": "message",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "type",
+      "fieldType": "AlertType",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "DOOR_OPEN,LOAD_CHANGE,ROUTE_DEVIATION,FUEL_ANOMALY,SUSPICIOUS_ACTIVITY,GEOFENCE_BREACH"
+    },
+    {
+      "fieldName": "severity",
+      "fieldType": "AlertSeverity",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "LOW,MEDIUM,HIGH,CRITICAL"
+    },
+    {
+      "fieldName": "timestamp",
+      "fieldType": "Instant",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "resolved",
+      "fieldType": "Boolean"
+    }
+  ],
+  "name": "Alert",
+  "relationships": [],
+  "searchEngine": "no"
+}

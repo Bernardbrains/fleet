@@ -1,0 +1,134 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2
+        id="jhi-tracking-data-heading"
+        data-cy="TrackingDataCreateUpdateHeading"
+        jhiTranslate="fleetSystemApp.trackingData.home.createOrEditLabel"
+      >
+        Create or edit a Tracking Data
+      </h2>
+
+      <div>
+        <jhi-alert-error />
+
+        @if (editForm.controls.id.value !== null) {
+          <div class="mb-3">
+            <label class="form-label" for="field_id" jhiTranslate="global.field.id">ID</label>
+            <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+          </div>
+        }
+
+        @let timestampRef = editForm.get('timestamp')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_timestamp" jhiTranslate="fleetSystemApp.trackingData.timestamp">Timestamp</label>
+          <div class="d-flex">
+            <input
+              id="field_timestamp"
+              data-cy="timestamp"
+              type="datetime-local"
+              class="form-control"
+              name="timestamp"
+              formControlName="timestamp"
+              placeholder="YYYY-MM-DD HH:mm"
+            />
+          </div>
+          @if (timestampRef.invalid && (timestampRef.dirty || timestampRef.touched)) {
+            <div>
+              @if (editForm.get('timestamp')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+              }
+              <small
+                class="form-text text-danger"
+                [hidden]="!editForm.get('timestamp')?.errors?.datetimelocal"
+                jhiTranslate="entity.validation.datetimelocal"
+                >This field should be a date and time.</small
+              >
+            </div>
+          }
+        </div>
+
+        @let latitudeRef = editForm.get('latitude')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_latitude" jhiTranslate="fleetSystemApp.trackingData.latitude">Latitude</label>
+          <input type="number" class="form-control" name="latitude" id="field_latitude" data-cy="latitude" formControlName="latitude" />
+          @if (latitudeRef.invalid && (latitudeRef.dirty || latitudeRef.touched)) {
+            <div>
+              @if (editForm.get('latitude')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+              }
+              <small
+                class="form-text text-danger"
+                [hidden]="!editForm.get('latitude')?.errors?.number"
+                jhiTranslate="entity.validation.number"
+                >This field should be a number.</small
+              >
+            </div>
+          }
+        </div>
+
+        @let longitudeRef = editForm.get('longitude')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_longitude" jhiTranslate="fleetSystemApp.trackingData.longitude">Longitude</label>
+          <input type="number" class="form-control" name="longitude" id="field_longitude" data-cy="longitude" formControlName="longitude" />
+          @if (longitudeRef.invalid && (longitudeRef.dirty || longitudeRef.touched)) {
+            <div>
+              @if (editForm.get('longitude')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+              }
+              <small
+                class="form-text text-danger"
+                [hidden]="!editForm.get('longitude')?.errors?.number"
+                jhiTranslate="entity.validation.number"
+                >This field should be a number.</small
+              >
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_speed" jhiTranslate="fleetSystemApp.trackingData.speed">Speed</label>
+          <input type="number" class="form-control" name="speed" id="field_speed" data-cy="speed" formControlName="speed" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_heading" jhiTranslate="fleetSystemApp.trackingData.heading">Heading</label>
+          <input type="number" class="form-control" name="heading" id="field_heading" data-cy="heading" formControlName="heading" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_ignitionOn" jhiTranslate="fleetSystemApp.trackingData.ignitionOn">Ignition On</label>
+          <input
+            type="checkbox"
+            class="form-check"
+            name="ignitionOn"
+            id="field_ignitionOn"
+            data-cy="ignitionOn"
+            formControlName="ignitionOn"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_odometer" jhiTranslate="fleetSystemApp.trackingData.odometer">Odometer</label>
+          <input type="number" class="form-control" name="odometer" id="field_odometer" data-cy="odometer" formControlName="odometer" />
+        </div>
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban" />&nbsp;<span jhiTranslate="entity.action.cancel">Cancel</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving()"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save" />&nbsp;<span jhiTranslate="entity.action.save">Save</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

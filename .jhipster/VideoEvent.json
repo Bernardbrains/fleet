@@ -1,0 +1,29 @@
+{
+  "annotations": {
+    "changelogDate": "20260318221157"
+  },
+  "applications": ["fleetSystem"],
+  "documentation": "=========================\\nVIDEO / CAMERA EVENTS\\n=========================",
+  "fields": [
+    {
+      "fieldName": "timestamp",
+      "fieldType": "Instant",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "eventType",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "videoUrl",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "snapshotUrl",
+      "fieldType": "String"
+    }
+  ],
+  "name": "VideoEvent",
+  "relationships": [],
+  "searchEngine": "no"
+}

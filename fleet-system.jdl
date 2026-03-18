@@ -1,0 +1,239 @@
+application {
+  config {
+    baseName fleetSystem
+    applicationType monolith
+    packageName com.fleet.system
+    authenticationType jwt
+    databaseType sql
+    prodDatabaseType postgresql
+    devDatabaseType postgresql
+    buildTool maven
+    enableHibernateCache true
+  }
+  entities *
+}
+
+/**
+ * =========================
+ * ENUMS
+ * =========================
+ */
+
+enum VehicleStatus {
+  ACTIVE, IDLE, MAINTENANCE, DECOMMISSIONED
+}
+
+enum DriverStatus {
+  ACTIVE, INACTIVE, SUSPENDED
+}
+
+enum TripStatus {
+  PLANNED, STARTED, IN_PROGRESS, COMPLETED, CANCELLED
+}
+
+enum AlertType {
+  DOOR_OPEN, LOAD_CHANGE, ROUTE_DEVIATION, FUEL_ANOMALY, SUSPICIOUS_ACTIVITY, GEOFENCE_BREACH
+}
+
+enum AlertSeverity {
+  LOW, MEDIUM, HIGH, CRITICAL
+}
+
+enum SensorType {
+  GPS, DOOR, LOAD, FUEL, CAMERA, TEMPERATURE
+}
+
+enum EventSourceType {
+  VEHICLE, DRIVER, TRIP, SENSOR, SYSTEM
+}
+
+/**
+ * =========================
+ * CORE ENTITIES
+ * =========================
+ */
+
+entity Vehicle {
+  plateNumber String required unique
+  vin String unique
+  type String
+  capacity Double
+  status VehicleStatus required
+  currentMileage Double
+}
+
+entity Driver {
+  name String required
+  licenseNumber String required unique
+  phone String
+  status DriverStatus
+}
+
+entity Trip {
+  name String
+  origin String required
+  destination String required
+  plannedStartTime Instant
+  plannedEndTime Instant
+  actualStartTime Instant
+  actualEndTime Instant
+  expectedDistance Double
+  actualDistance Double
+  expectedDuration Double
+  actualDuration Double
+  status TripStatus
+}
+
+/**
+ * =========================
+ * ROUTING
+ * =========================
+ */
+
+entity RoutePoint {
+  sequence Integer required
+  latitude Double required
+  longitude Double required
+  expectedArrivalTime Instant
+}
+
+/**
+ * =========================
+ * TRACKING & TELEMETRY
+ * =========================
+ */
+
+entity TrackingData {
+  timestamp Instant required
+  latitude Double required
+  longitude Double required
+  speed Double
+  heading Double
+  ignitionOn Boolean
+  odometer Double
+}
+
+entity VehicleState {
+  timestamp Instant required
+  fuelLevel Double
+  engineStatus Boolean
+  mileage Double
+  temperature Double
+}
+
+/**
+ * =========================
+ * FUEL MANAGEMENT
+ * =========================
+ */
+
+entity FuelLog {
+  timestamp Instant required
+  liters Double required
+  cost Double
+  odometer Double
+  location String
+}
+
+/**
+ * =========================
+ * CARGO & SECURITY
+ * =========================
+ */
+
+entity Cargo {
+  description String
+  weight Double
+  volume Double
+  status String
+}
+
+entity CargoEvent {
+  timestamp Instant required
+  type String required
+  quantityChange Double
+  location String
+}
+
+entity DoorEvent {
+  timestamp Instant required
+  doorOpen Boolean required
+  location String
+}
+
+/**
+ * =========================
+ * SENSORS & IOT
+ * =========================
+ */
+
+entity Sensor {
+  name String
+  type SensorType required
+  serialNumber String unique
+  status String
+}
+
+/**
+ * =========================
+ * VIDEO / CAMERA EVENTS
+ * =========================
+ */
+
+entity VideoEvent {
+  timestamp Instant required
+  eventType String
+  videoUrl String
+  snapshotUrl String
+}
+
+/**
+ * =========================
+ * ALERTING SYSTEM
+ * =========================
+ */
+
+entity Alert {
+  message String required
+  type AlertType required
+  severity AlertSeverity required
+  timestamp Instant required
+  resolved Boolean
+}
+
+entity Notification {
+  channel String
+  recipient String
+  sentAt Instant
+  status String
+}
+
+/**
+ * =========================
+ * ANALYTICS
+ * =========================
+ */
+
+entity TripAnalysis {
+  deviationDistance Double
+  deviationTime Double
+  efficiencyScore Double
+  fuelEfficiency Double
+  riskScore Double
+  expectedVsActualScore Double
+}
+
+/**
+ * =========================
+ * GENERIC EVENT LOG (VERY IMPORTANT)
+ * =========================
+ */
+
+entity SystemEvent {
+  eventType String required
+  sourceType EventSourceType
+  sourceId Long
+  timestamp Instant required
+  description String
+  severity String
+}

@@ -1,0 +1,11 @@
+export enum TripStatus {
+  PLANNED = 'PLANNED',
+
+  STARTED = 'STARTED',
+
+  IN_PROGRESS = 'IN_PROGRESS',
+
+  COMPLETED = 'COMPLETED',
+
+  CANCELLED = 'CANCELLED',
+}

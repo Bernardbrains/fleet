@@ -1,0 +1,41 @@
+{
+  "annotations": {
+    "changelogDate": "20260318220057"
+  },
+  "applications": ["fleetSystem"],
+  "documentation": "=========================\\nCORE ENTITIES\\n=========================",
+  "fields": [
+    {
+      "fieldName": "plateNumber",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "unique"]
+    },
+    {
+      "fieldName": "vin",
+      "fieldType": "String",
+      "fieldValidateRules": ["unique"]
+    },
+    {
+      "fieldName": "type",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "capacity",
+      "fieldType": "Double"
+    },
+    {
+      "fieldName": "status",
+      "fieldType": "VehicleStatus",
+      "fieldTypeDocumentation": "=========================\\nENUMS\\n=========================",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "ACTIVE,IDLE,MAINTENANCE,DECOMMISSIONED"
+    },
+    {
+      "fieldName": "currentMileage",
+      "fieldType": "Double"
+    }
+  ],
+  "name": "Vehicle",
+  "relationships": [],
+  "searchEngine": "no"
+}

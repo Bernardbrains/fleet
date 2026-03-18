@@ -1,0 +1,29 @@
+{
+  "annotations": {
+    "changelogDate": "20260318220857"
+  },
+  "applications": ["fleetSystem"],
+  "fields": [
+    {
+      "fieldName": "timestamp",
+      "fieldType": "Instant",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "type",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "quantityChange",
+      "fieldType": "Double"
+    },
+    {
+      "fieldName": "location",
+      "fieldType": "String"
+    }
+  ],
+  "name": "CargoEvent",
+  "relationships": [],
+  "searchEngine": "no"
+}

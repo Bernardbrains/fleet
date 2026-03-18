@@ -1,0 +1,183 @@
+<div>
+  <h2 id="page-heading" data-cy="TripHeading">
+    <span jhiTranslate="fleetSystemApp.trip.home.title">Trips</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading()">
+        <fa-icon icon="sync" [animation]="isLoading() ? 'spin' : undefined" />
+        <span jhiTranslate="fleetSystemApp.trip.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-trip"
+        [routerLink]="['/trip/new']"
+      >
+        <fa-icon icon="plus" />
+        <span jhiTranslate="fleetSystemApp.trip.home.createLabel">Create a new Trip</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  @if (trips().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span jhiTranslate="fleetSystemApp.trip.home.notFound">No Trips found</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="name">
+              <div class="d-flex">
+                <span jhiTranslate="fleetSystemApp.trip.name">Name</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="origin">
+              <div class="d-flex">
+                <span jhiTranslate="fleetSystemApp.trip.origin">Origin</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="destination">
+              <div class="d-flex">
+                <span jhiTranslate="fleetSystemApp.trip.destination">Destination</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="plannedStartTime">
+              <div class="d-flex">
+                <span jhiTranslate="fleetSystemApp.trip.plannedStartTime">Planned Start Time</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="plannedEndTime">
+              <div class="d-flex">
+                <span jhiTranslate="fleetSystemApp.trip.plannedEndTime">Planned End Time</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="actualStartTime">
+              <div class="d-flex">
+                <span jhiTranslate="fleetSystemApp.trip.actualStartTime">Actual Start Time</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="actualEndTime">
+              <div class="d-flex">
+                <span jhiTranslate="fleetSystemApp.trip.actualEndTime">Actual End Time</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="expectedDistance">
+              <div class="d-flex">
+                <span jhiTranslate="fleetSystemApp.trip.expectedDistance">Expected Distance</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="actualDistance">
+              <div class="d-flex">
+                <span jhiTranslate="fleetSystemApp.trip.actualDistance">Actual Distance</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="expectedDuration">
+              <div class="d-flex">
+                <span jhiTranslate="fleetSystemApp.trip.expectedDuration">Expected Duration</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="actualDuration">
+              <div class="d-flex">
+                <span jhiTranslate="fleetSystemApp.trip.actualDuration">Actual Duration</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="status">
+              <div class="d-flex">
+                <span jhiTranslate="fleetSystemApp.trip.status">Status</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (trip of trips(); track trackId(trip)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/trip', trip.id, 'view']">{{ trip.id }}</a>
+              </td>
+              <td>{{ trip.name }}</td>
+              <td>{{ trip.origin }}</td>
+              <td>{{ trip.destination }}</td>
+              <td>{{ trip.plannedStartTime | formatMediumDatetime }}</td>
+              <td>{{ trip.plannedEndTime | formatMediumDatetime }}</td>
+              <td>{{ trip.actualStartTime | formatMediumDatetime }}</td>
+              <td>{{ trip.actualEndTime | formatMediumDatetime }}</td>
+              <td>{{ trip.expectedDistance }}</td>
+              <td>{{ trip.actualDistance }}</td>
+              <td>{{ trip.expectedDuration }}</td>
+              <td>{{ trip.actualDuration }}</td>
+              <td [jhiTranslate]="'fleetSystemApp.TripStatus.' + (trip.status ?? 'null')">
+                {{
+                  {
+                    null: '',
+                    PLANNED: 'PLANNED',
+                    STARTED: 'STARTED',
+                    IN_PROGRESS: 'IN_PROGRESS',
+                    COMPLETED: 'COMPLETED',
+                    CANCELLED: 'CANCELLED',
+                  }[trip.status ?? 'null']
+                }}
+              </td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a [routerLink]="['/trip', trip.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                    <fa-icon icon="eye" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">View</span>
+                  </a>
+
+                  <a [routerLink]="['/trip', trip.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                    <fa-icon icon="pencil-alt" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Edit</span>
+                  </a>
+
+                  <button type="submit" (click)="delete(trip)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Delete</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

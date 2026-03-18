@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+    <property name="now" value="current_timestamp" dbms="postgresql"/>
+    <property name="floatType" value="float4" dbms="postgresql"/>
+    <property name="clobType" value="clob" dbms="postgresql"/>
+    <property name="blobType" value="blob" dbms="postgresql"/>
+    <property name="uuidType" value="uuid" dbms="postgresql"/>
+    <property name="datetimeType" value="datetime" dbms="postgresql"/>
+    <property name="timeType" value="time(6)" dbms="postgresql"/>
+
+    <include file="config/liquibase/changelog/00000000000000_initial_schema.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260318220057_added_entity_Vehicle.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260318220157_added_entity_Driver.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260318220257_added_entity_Trip.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260318220357_added_entity_RoutePoint.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260318220457_added_entity_TrackingData.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260318220557_added_entity_VehicleState.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260318220657_added_entity_FuelLog.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260318220757_added_entity_Cargo.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260318220857_added_entity_CargoEvent.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260318220957_added_entity_DoorEvent.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260318221057_added_entity_Sensor.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260318221157_added_entity_VideoEvent.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260318221257_added_entity_Alert.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260318221357_added_entity_Notification.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260318221457_added_entity_TripAnalysis.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260318221557_added_entity_SystemEvent.xml" relativeToChangelogFile="false"/>
+    <!-- jhipster-needle-liquibase-add-changelog - JHipster will add liquibase changelogs here -->
+    <!-- jhipster-needle-liquibase-add-constraints-changelog - JHipster will add liquibase constraints changelogs here -->
+    <!-- jhipster-needle-liquibase-add-incremental-changelog - JHipster will add incremental liquibase changelogs here -->
+</databaseChangeLog>

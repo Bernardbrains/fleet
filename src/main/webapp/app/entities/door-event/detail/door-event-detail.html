@@ -1,0 +1,42 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (doorEvent(); as doorEventRef) {
+      <div>
+        <h2 data-cy="doorEventDetailsHeading"><span jhiTranslate="fleetSystemApp.doorEvent.detail.title">Door Event</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ doorEventRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="fleetSystemApp.doorEvent.timestamp">Timestamp</span></dt>
+          <dd>
+            <span>{{ doorEventRef.timestamp | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="fleetSystemApp.doorEvent.doorOpen">Door Open</span></dt>
+          <dd>
+            <span>{{ doorEventRef.doorOpen }}</span>
+          </dd>
+          <dt><span jhiTranslate="fleetSystemApp.doorEvent.location">Location</span></dt>
+          <dd>
+            <span>{{ doorEventRef.location }}</span>
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/door-event', doorEventRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

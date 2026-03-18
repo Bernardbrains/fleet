@@ -1,0 +1,29 @@
+{
+  "fleetSystemApp": {
+    "systemEvent": {
+      "home": {
+        "title": "System Events",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new System Event",
+        "createOrEditLabel": "Create or edit a System Event",
+        "notFound": "No System Events found"
+      },
+      "created": "A new System Event is created with identifier {{ param }}",
+      "updated": "A System Event is updated with identifier {{ param }}",
+      "deleted": "A System Event is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete System Event {{ id }}?"
+      },
+      "detail": {
+        "title": "System Event"
+      },
+      "id": "ID",
+      "eventType": "Event Type",
+      "sourceType": "Source Type",
+      "sourceId": "Source Id",
+      "timestamp": "Timestamp",
+      "description": "Description",
+      "severity": "Severity"
+    }
+  }
+}

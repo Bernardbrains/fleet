@@ -1,0 +1,27 @@
+{
+  "fleetSystemApp": {
+    "videoEvent": {
+      "home": {
+        "title": "Video Events",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Video Event",
+        "createOrEditLabel": "Create or edit a Video Event",
+        "notFound": "No Video Events found"
+      },
+      "created": "A new Video Event is created with identifier {{ param }}",
+      "updated": "A Video Event is updated with identifier {{ param }}",
+      "deleted": "A Video Event is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Video Event {{ id }}?"
+      },
+      "detail": {
+        "title": "Video Event"
+      },
+      "id": "ID",
+      "timestamp": "Timestamp",
+      "eventType": "Event Type",
+      "videoUrl": "Video Url",
+      "snapshotUrl": "Snapshot Url"
+    }
+  }
+}

@@ -1,0 +1,132 @@
+<div>
+  <h2 id="page-heading" data-cy="TrackingDataHeading">
+    <span jhiTranslate="fleetSystemApp.trackingData.home.title">Tracking Data</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading()">
+        <fa-icon icon="sync" [animation]="isLoading() ? 'spin' : undefined" />
+        <span jhiTranslate="fleetSystemApp.trackingData.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-tracking-data"
+        [routerLink]="['/tracking-data/new']"
+      >
+        <fa-icon icon="plus" />
+        <span jhiTranslate="fleetSystemApp.trackingData.home.createLabel">Create a new Tracking Data</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  @if (trackingDatas().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span jhiTranslate="fleetSystemApp.trackingData.home.notFound">No Tracking Data found</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="timestamp">
+              <div class="d-flex">
+                <span jhiTranslate="fleetSystemApp.trackingData.timestamp">Timestamp</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="latitude">
+              <div class="d-flex">
+                <span jhiTranslate="fleetSystemApp.trackingData.latitude">Latitude</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="longitude">
+              <div class="d-flex">
+                <span jhiTranslate="fleetSystemApp.trackingData.longitude">Longitude</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="speed">
+              <div class="d-flex">
+                <span jhiTranslate="fleetSystemApp.trackingData.speed">Speed</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="heading">
+              <div class="d-flex">
+                <span jhiTranslate="fleetSystemApp.trackingData.heading">Heading</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="ignitionOn">
+              <div class="d-flex">
+                <span jhiTranslate="fleetSystemApp.trackingData.ignitionOn">Ignition On</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="odometer">
+              <div class="d-flex">
+                <span jhiTranslate="fleetSystemApp.trackingData.odometer">Odometer</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (trackingData of trackingDatas(); track trackId(trackingData)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/tracking-data', trackingData.id, 'view']">{{ trackingData.id }}</a>
+              </td>
+              <td>{{ trackingData.timestamp | formatMediumDatetime }}</td>
+              <td>{{ trackingData.latitude }}</td>
+              <td>{{ trackingData.longitude }}</td>
+              <td>{{ trackingData.speed }}</td>
+              <td>{{ trackingData.heading }}</td>
+              <td>{{ trackingData.ignitionOn }}</td>
+              <td>{{ trackingData.odometer }}</td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a [routerLink]="['/tracking-data', trackingData.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                    <fa-icon icon="eye" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">View</span>
+                  </a>
+
+                  <a [routerLink]="['/tracking-data', trackingData.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                    <fa-icon icon="pencil-alt" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Edit</span>
+                  </a>
+
+                  <button type="submit" (click)="delete(trackingData)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Delete</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

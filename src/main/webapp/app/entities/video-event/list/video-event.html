@@ -1,0 +1,108 @@
+<div>
+  <h2 id="page-heading" data-cy="VideoEventHeading">
+    <span jhiTranslate="fleetSystemApp.videoEvent.home.title">Video Events</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading()">
+        <fa-icon icon="sync" [animation]="isLoading() ? 'spin' : undefined" />
+        <span jhiTranslate="fleetSystemApp.videoEvent.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-video-event"
+        [routerLink]="['/video-event/new']"
+      >
+        <fa-icon icon="plus" />
+        <span jhiTranslate="fleetSystemApp.videoEvent.home.createLabel">Create a new Video Event</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  @if (videoEvents().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span jhiTranslate="fleetSystemApp.videoEvent.home.notFound">No Video Events found</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="timestamp">
+              <div class="d-flex">
+                <span jhiTranslate="fleetSystemApp.videoEvent.timestamp">Timestamp</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="eventType">
+              <div class="d-flex">
+                <span jhiTranslate="fleetSystemApp.videoEvent.eventType">Event Type</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="videoUrl">
+              <div class="d-flex">
+                <span jhiTranslate="fleetSystemApp.videoEvent.videoUrl">Video Url</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="snapshotUrl">
+              <div class="d-flex">
+                <span jhiTranslate="fleetSystemApp.videoEvent.snapshotUrl">Snapshot Url</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (videoEvent of videoEvents(); track trackId(videoEvent)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/video-event', videoEvent.id, 'view']">{{ videoEvent.id }}</a>
+              </td>
+              <td>{{ videoEvent.timestamp | formatMediumDatetime }}</td>
+              <td>{{ videoEvent.eventType }}</td>
+              <td>{{ videoEvent.videoUrl }}</td>
+              <td>{{ videoEvent.snapshotUrl }}</td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a [routerLink]="['/video-event', videoEvent.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                    <fa-icon icon="eye" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">View</span>
+                  </a>
+
+                  <a [routerLink]="['/video-event', videoEvent.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                    <fa-icon icon="pencil-alt" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Edit</span>
+                  </a>
+
+                  <button type="submit" (click)="delete(videoEvent)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Delete</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

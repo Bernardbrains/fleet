@@ -1,0 +1,30 @@
+{
+  "fleetSystemApp": {
+    "trackingData": {
+      "home": {
+        "title": "Tracking Data",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Tracking Data",
+        "createOrEditLabel": "Create or edit a Tracking Data",
+        "notFound": "No Tracking Data found"
+      },
+      "created": "A new Tracking Data is created with identifier {{ param }}",
+      "updated": "A Tracking Data is updated with identifier {{ param }}",
+      "deleted": "A Tracking Data is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Tracking Data {{ id }}?"
+      },
+      "detail": {
+        "title": "Tracking Data"
+      },
+      "id": "ID",
+      "timestamp": "Timestamp",
+      "latitude": "Latitude",
+      "longitude": "Longitude",
+      "speed": "Speed",
+      "heading": "Heading",
+      "ignitionOn": "Ignition On",
+      "odometer": "Odometer"
+    }
+  }
+}

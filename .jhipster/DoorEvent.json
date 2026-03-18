@@ -1,0 +1,25 @@
+{
+  "annotations": {
+    "changelogDate": "20260318220957"
+  },
+  "applications": ["fleetSystem"],
+  "fields": [
+    {
+      "fieldName": "timestamp",
+      "fieldType": "Instant",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "doorOpen",
+      "fieldType": "Boolean",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "location",
+      "fieldType": "String"
+    }
+  ],
+  "name": "DoorEvent",
+  "relationships": [],
+  "searchEngine": "no"
+}

@@ -1,0 +1,31 @@
+{
+  "annotations": {
+    "changelogDate": "20260318221057"
+  },
+  "applications": ["fleetSystem"],
+  "documentation": "=========================\\nSENSORS & IOT\\n=========================",
+  "fields": [
+    {
+      "fieldName": "name",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "type",
+      "fieldType": "SensorType",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "GPS,DOOR,LOAD,FUEL,CAMERA,TEMPERATURE"
+    },
+    {
+      "fieldName": "serialNumber",
+      "fieldType": "String",
+      "fieldValidateRules": ["unique"]
+    },
+    {
+      "fieldName": "status",
+      "fieldType": "String"
+    }
+  ],
+  "name": "Sensor",
+  "relationships": [],
+  "searchEngine": "no"
+}

@@ -1,0 +1,58 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (systemEvent(); as systemEventRef) {
+      <div>
+        <h2 data-cy="systemEventDetailsHeading"><span jhiTranslate="fleetSystemApp.systemEvent.detail.title">System Event</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ systemEventRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="fleetSystemApp.systemEvent.eventType">Event Type</span></dt>
+          <dd>
+            <span>{{ systemEventRef.eventType }}</span>
+          </dd>
+          <dt><span jhiTranslate="fleetSystemApp.systemEvent.sourceType">Source Type</span></dt>
+          <dd>
+            <span [jhiTranslate]="'fleetSystemApp.EventSourceType.' + (systemEventRef.sourceType ?? 'null')">{{
+              { null: '', VEHICLE: 'VEHICLE', DRIVER: 'DRIVER', TRIP: 'TRIP', SENSOR: 'SENSOR', SYSTEM: 'SYSTEM' }[
+                systemEventRef.sourceType ?? 'null'
+              ]
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="fleetSystemApp.systemEvent.sourceId">Source Id</span></dt>
+          <dd>
+            <span>{{ systemEventRef.sourceId }}</span>
+          </dd>
+          <dt><span jhiTranslate="fleetSystemApp.systemEvent.timestamp">Timestamp</span></dt>
+          <dd>
+            <span>{{ systemEventRef.timestamp | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="fleetSystemApp.systemEvent.description">Description</span></dt>
+          <dd>
+            <span>{{ systemEventRef.description }}</span>
+          </dd>
+          <dt><span jhiTranslate="fleetSystemApp.systemEvent.severity">Severity</span></dt>
+          <dd>
+            <span>{{ systemEventRef.severity }}</span>
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/system-event', systemEventRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,10 @@
+{
+  "fleetSystemApp": {
+    "DriverStatus": {
+      "null": "",
+      "ACTIVE": "ACTIVE",
+      "INACTIVE": "INACTIVE",
+      "SUSPENDED": "SUSPENDED"
+    }
+  }
+}

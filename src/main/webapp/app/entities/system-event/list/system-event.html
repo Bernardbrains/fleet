@@ -1,0 +1,130 @@
+<div>
+  <h2 id="page-heading" data-cy="SystemEventHeading">
+    <span jhiTranslate="fleetSystemApp.systemEvent.home.title">System Events</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading()">
+        <fa-icon icon="sync" [animation]="isLoading() ? 'spin' : undefined" />
+        <span jhiTranslate="fleetSystemApp.systemEvent.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-system-event"
+        [routerLink]="['/system-event/new']"
+      >
+        <fa-icon icon="plus" />
+        <span jhiTranslate="fleetSystemApp.systemEvent.home.createLabel">Create a new System Event</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  @if (systemEvents().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span jhiTranslate="fleetSystemApp.systemEvent.home.notFound">No System Events found</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="eventType">
+              <div class="d-flex">
+                <span jhiTranslate="fleetSystemApp.systemEvent.eventType">Event Type</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="sourceType">
+              <div class="d-flex">
+                <span jhiTranslate="fleetSystemApp.systemEvent.sourceType">Source Type</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="sourceId">
+              <div class="d-flex">
+                <span jhiTranslate="fleetSystemApp.systemEvent.sourceId">Source Id</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="timestamp">
+              <div class="d-flex">
+                <span jhiTranslate="fleetSystemApp.systemEvent.timestamp">Timestamp</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="description">
+              <div class="d-flex">
+                <span jhiTranslate="fleetSystemApp.systemEvent.description">Description</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="severity">
+              <div class="d-flex">
+                <span jhiTranslate="fleetSystemApp.systemEvent.severity">Severity</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (systemEvent of systemEvents(); track trackId(systemEvent)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/system-event', systemEvent.id, 'view']">{{ systemEvent.id }}</a>
+              </td>
+              <td>{{ systemEvent.eventType }}</td>
+              <td [jhiTranslate]="'fleetSystemApp.EventSourceType.' + (systemEvent.sourceType ?? 'null')">
+                {{
+                  { null: '', VEHICLE: 'VEHICLE', DRIVER: 'DRIVER', TRIP: 'TRIP', SENSOR: 'SENSOR', SYSTEM: 'SYSTEM' }[
+                    systemEvent.sourceType ?? 'null'
+                  ]
+                }}
+              </td>
+              <td>{{ systemEvent.sourceId }}</td>
+              <td>{{ systemEvent.timestamp | formatMediumDatetime }}</td>
+              <td>{{ systemEvent.description }}</td>
+              <td>{{ systemEvent.severity }}</td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a [routerLink]="['/system-event', systemEvent.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                    <fa-icon icon="eye" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">View</span>
+                  </a>
+
+                  <a [routerLink]="['/system-event', systemEvent.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                    <fa-icon icon="pencil-alt" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Edit</span>
+                  </a>
+
+                  <button type="submit" (click)="delete(systemEvent)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Delete</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

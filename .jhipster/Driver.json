@@ -1,0 +1,30 @@
+{
+  "annotations": {
+    "changelogDate": "20260318220157"
+  },
+  "applications": ["fleetSystem"],
+  "fields": [
+    {
+      "fieldName": "name",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "licenseNumber",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "unique"]
+    },
+    {
+      "fieldName": "phone",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "status",
+      "fieldType": "DriverStatus",
+      "fieldValues": "ACTIVE,INACTIVE,SUSPENDED"
+    }
+  ],
+  "name": "Driver",
+  "relationships": [],
+  "searchEngine": "no"
+}

@@ -1,0 +1,43 @@
+{
+  "annotations": {
+    "changelogDate": "20260318220457"
+  },
+  "applications": ["fleetSystem"],
+  "documentation": "=========================\\nTRACKING & TELEMETRY\\n=========================",
+  "fields": [
+    {
+      "fieldName": "timestamp",
+      "fieldType": "Instant",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "latitude",
+      "fieldType": "Double",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "longitude",
+      "fieldType": "Double",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "speed",
+      "fieldType": "Double"
+    },
+    {
+      "fieldName": "heading",
+      "fieldType": "Double"
+    },
+    {
+      "fieldName": "ignitionOn",
+      "fieldType": "Boolean"
+    },
+    {
+      "fieldName": "odometer",
+      "fieldType": "Double"
+    }
+  ],
+  "name": "TrackingData",
+  "relationships": [],
+  "searchEngine": "no"
+}

@@ -1,0 +1,62 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (alert(); as alertRef) {
+      <div>
+        <h2 data-cy="alertDetailsHeading"><span jhiTranslate="fleetSystemApp.alert.detail.title">Alert</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ alertRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="fleetSystemApp.alert.message">Message</span></dt>
+          <dd>
+            <span>{{ alertRef.message }}</span>
+          </dd>
+          <dt><span jhiTranslate="fleetSystemApp.alert.type">Type</span></dt>
+          <dd>
+            <span [jhiTranslate]="'fleetSystemApp.AlertType.' + (alertRef.type ?? 'null')">{{
+              {
+                null: '',
+                DOOR_OPEN: 'DOOR_OPEN',
+                LOAD_CHANGE: 'LOAD_CHANGE',
+                ROUTE_DEVIATION: 'ROUTE_DEVIATION',
+                FUEL_ANOMALY: 'FUEL_ANOMALY',
+                SUSPICIOUS_ACTIVITY: 'SUSPICIOUS_ACTIVITY',
+                GEOFENCE_BREACH: 'GEOFENCE_BREACH',
+              }[alertRef.type ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="fleetSystemApp.alert.severity">Severity</span></dt>
+          <dd>
+            <span [jhiTranslate]="'fleetSystemApp.AlertSeverity.' + (alertRef.severity ?? 'null')">{{
+              { null: '', LOW: 'LOW', MEDIUM: 'MEDIUM', HIGH: 'HIGH', CRITICAL: 'CRITICAL' }[alertRef.severity ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="fleetSystemApp.alert.timestamp">Timestamp</span></dt>
+          <dd>
+            <span>{{ alertRef.timestamp | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="fleetSystemApp.alert.resolved">Resolved</span></dt>
+          <dd>
+            <span>{{ alertRef.resolved }}</span>
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/alert', alertRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

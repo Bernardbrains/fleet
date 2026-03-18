@@ -1,0 +1,28 @@
+{
+  "annotations": {
+    "changelogDate": "20260318220757"
+  },
+  "applications": ["fleetSystem"],
+  "documentation": "=========================\\nCARGO & SECURITY\\n=========================",
+  "fields": [
+    {
+      "fieldName": "description",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "weight",
+      "fieldType": "Double"
+    },
+    {
+      "fieldName": "volume",
+      "fieldType": "Double"
+    },
+    {
+      "fieldName": "status",
+      "fieldType": "String"
+    }
+  ],
+  "name": "Cargo",
+  "relationships": [],
+  "searchEngine": "no"
+}

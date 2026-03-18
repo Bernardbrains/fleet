@@ -1,0 +1,46 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (notification(); as notificationRef) {
+      <div>
+        <h2 data-cy="notificationDetailsHeading"><span jhiTranslate="fleetSystemApp.notification.detail.title">Notification</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ notificationRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="fleetSystemApp.notification.channel">Channel</span></dt>
+          <dd>
+            <span>{{ notificationRef.channel }}</span>
+          </dd>
+          <dt><span jhiTranslate="fleetSystemApp.notification.recipient">Recipient</span></dt>
+          <dd>
+            <span>{{ notificationRef.recipient }}</span>
+          </dd>
+          <dt><span jhiTranslate="fleetSystemApp.notification.sentAt">Sent At</span></dt>
+          <dd>
+            <span>{{ notificationRef.sentAt | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="fleetSystemApp.notification.status">Status</span></dt>
+          <dd>
+            <span>{{ notificationRef.status }}</span>
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/notification', notificationRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

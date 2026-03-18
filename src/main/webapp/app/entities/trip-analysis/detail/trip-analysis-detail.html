@@ -1,0 +1,54 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (tripAnalysis(); as tripAnalysisRef) {
+      <div>
+        <h2 data-cy="tripAnalysisDetailsHeading"><span jhiTranslate="fleetSystemApp.tripAnalysis.detail.title">Trip Analysis</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ tripAnalysisRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="fleetSystemApp.tripAnalysis.deviationDistance">Deviation Distance</span></dt>
+          <dd>
+            <span>{{ tripAnalysisRef.deviationDistance }}</span>
+          </dd>
+          <dt><span jhiTranslate="fleetSystemApp.tripAnalysis.deviationTime">Deviation Time</span></dt>
+          <dd>
+            <span>{{ tripAnalysisRef.deviationTime }}</span>
+          </dd>
+          <dt><span jhiTranslate="fleetSystemApp.tripAnalysis.efficiencyScore">Efficiency Score</span></dt>
+          <dd>
+            <span>{{ tripAnalysisRef.efficiencyScore }}</span>
+          </dd>
+          <dt><span jhiTranslate="fleetSystemApp.tripAnalysis.fuelEfficiency">Fuel Efficiency</span></dt>
+          <dd>
+            <span>{{ tripAnalysisRef.fuelEfficiency }}</span>
+          </dd>
+          <dt><span jhiTranslate="fleetSystemApp.tripAnalysis.riskScore">Risk Score</span></dt>
+          <dd>
+            <span>{{ tripAnalysisRef.riskScore }}</span>
+          </dd>
+          <dt><span jhiTranslate="fleetSystemApp.tripAnalysis.expectedVsActualScore">Expected Vs Actual Score</span></dt>
+          <dd>
+            <span>{{ tripAnalysisRef.expectedVsActualScore }}</span>
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/trip-analysis', tripAnalysisRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

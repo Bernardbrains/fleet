@@ -1,0 +1,26 @@
+{
+  "fleetSystemApp": {
+    "doorEvent": {
+      "home": {
+        "title": "Door Events",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Door Event",
+        "createOrEditLabel": "Create or edit a Door Event",
+        "notFound": "No Door Events found"
+      },
+      "created": "A new Door Event is created with identifier {{ param }}",
+      "updated": "A Door Event is updated with identifier {{ param }}",
+      "deleted": "A Door Event is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Door Event {{ id }}?"
+      },
+      "detail": {
+        "title": "Door Event"
+      },
+      "id": "ID",
+      "timestamp": "Timestamp",
+      "doorOpen": "Door Open",
+      "location": "Location"
+    }
+  }
+}

@@ -1,0 +1,24 @@
+@if (sensor) {
+  <form name="deleteForm" (ngSubmit)="confirmDelete(sensor.id!)">
+    <div class="modal-header">
+      <h4 class="modal-title" data-cy="sensorDeleteDialogHeading" jhiTranslate="entity.delete.title">Confirm delete operation</h4>
+    </div>
+
+    <div class="modal-body">
+      <jhi-alert-error />
+      <p id="jhi-delete-sensor-heading" jhiTranslate="fleetSystemApp.sensor.delete.question" [translateValues]="{ id: sensor.id }">
+        Are you sure you want to delete Sensor {{ sensor.id }}?
+      </p>
+    </div>
+
+    <div class="modal-footer">
+      <button type="button" class="btn btn-secondary" data-dismiss="modal" (click)="cancel()">
+        <fa-icon icon="ban" />&nbsp;<span jhiTranslate="entity.action.cancel">Cancel</span>
+      </button>
+
+      <button id="jhi-confirm-delete-sensor" data-cy="entityConfirmDeleteButton" type="submit" class="btn btn-danger">
+        <fa-icon icon="times" />&nbsp;<span jhiTranslate="entity.action.delete">Delete</span>
+      </button>
+    </div>
+  </form>
+}

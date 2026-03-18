@@ -1,0 +1,35 @@
+{
+  "fleetSystemApp": {
+    "trip": {
+      "home": {
+        "title": "Trips",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Trip",
+        "createOrEditLabel": "Create or edit a Trip",
+        "notFound": "No Trips found"
+      },
+      "created": "A new Trip is created with identifier {{ param }}",
+      "updated": "A Trip is updated with identifier {{ param }}",
+      "deleted": "A Trip is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Trip {{ id }}?"
+      },
+      "detail": {
+        "title": "Trip"
+      },
+      "id": "ID",
+      "name": "Name",
+      "origin": "Origin",
+      "destination": "Destination",
+      "plannedStartTime": "Planned Start Time",
+      "plannedEndTime": "Planned End Time",
+      "actualStartTime": "Actual Start Time",
+      "actualEndTime": "Actual End Time",
+      "expectedDistance": "Expected Distance",
+      "actualDistance": "Actual Distance",
+      "expectedDuration": "Expected Duration",
+      "actualDuration": "Actual Duration",
+      "status": "Status"
+    }
+  }
+}

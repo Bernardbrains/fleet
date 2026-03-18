@@ -1,0 +1,36 @@
+{
+  "generator-jhipster": {
+    "applicationType": "monolith",
+    "authenticationType": "jwt",
+    "baseName": "fleetSystem",
+    "buildTool": "maven",
+    "databaseType": "sql",
+    "devDatabaseType": "postgresql",
+    "enableHibernateCache": true,
+    "entities": [
+      "Vehicle",
+      "Driver",
+      "Trip",
+      "RoutePoint",
+      "TrackingData",
+      "VehicleState",
+      "FuelLog",
+      "Cargo",
+      "CargoEvent",
+      "DoorEvent",
+      "Sensor",
+      "VideoEvent",
+      "Alert",
+      "Notification",
+      "TripAnalysis",
+      "SystemEvent"
+    ],
+    "jhipsterVersion": "9.0.0",
+    "jwtSecretKey": "NDRmMmFiMTY5OTJiMjAyZDk0OTdhMzcyOWE1ZDU0YjcwMTBkNzczMjg5NTY0OWY4MDI5MWJkMTljYWFhNGM5Y2MwMDlmNzM3MTk2OTYyNjBiZmQ1ZDkwNDU5OWYwNDNjNWE0ZDk0OGIxZGUzNzcwMjRlZjczMTJjNzI3NGU1Njk=",
+    "languages": ["en"],
+    "lastLiquibaseTimestamp": 1773872157000,
+    "nativeLanguage": "en",
+    "packageName": "com.fleet.system",
+    "prodDatabaseType": "postgresql"
+  }
+}

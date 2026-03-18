@@ -1,0 +1,115 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2
+        id="jhi-trip-analysis-heading"
+        data-cy="TripAnalysisCreateUpdateHeading"
+        jhiTranslate="fleetSystemApp.tripAnalysis.home.createOrEditLabel"
+      >
+        Create or edit a Trip Analysis
+      </h2>
+
+      <div>
+        <jhi-alert-error />
+
+        @if (editForm.controls.id.value !== null) {
+          <div class="mb-3">
+            <label class="form-label" for="field_id" jhiTranslate="global.field.id">ID</label>
+            <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+          </div>
+        }
+
+        <div class="mb-3">
+          <label class="form-label" for="field_deviationDistance" jhiTranslate="fleetSystemApp.tripAnalysis.deviationDistance"
+            >Deviation Distance</label
+          >
+          <input
+            type="number"
+            class="form-control"
+            name="deviationDistance"
+            id="field_deviationDistance"
+            data-cy="deviationDistance"
+            formControlName="deviationDistance"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_deviationTime" jhiTranslate="fleetSystemApp.tripAnalysis.deviationTime"
+            >Deviation Time</label
+          >
+          <input
+            type="number"
+            class="form-control"
+            name="deviationTime"
+            id="field_deviationTime"
+            data-cy="deviationTime"
+            formControlName="deviationTime"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_efficiencyScore" jhiTranslate="fleetSystemApp.tripAnalysis.efficiencyScore"
+            >Efficiency Score</label
+          >
+          <input
+            type="number"
+            class="form-control"
+            name="efficiencyScore"
+            id="field_efficiencyScore"
+            data-cy="efficiencyScore"
+            formControlName="efficiencyScore"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_fuelEfficiency" jhiTranslate="fleetSystemApp.tripAnalysis.fuelEfficiency"
+            >Fuel Efficiency</label
+          >
+          <input
+            type="number"
+            class="form-control"
+            name="fuelEfficiency"
+            id="field_fuelEfficiency"
+            data-cy="fuelEfficiency"
+            formControlName="fuelEfficiency"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_riskScore" jhiTranslate="fleetSystemApp.tripAnalysis.riskScore">Risk Score</label>
+          <input type="number" class="form-control" name="riskScore" id="field_riskScore" data-cy="riskScore" formControlName="riskScore" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_expectedVsActualScore" jhiTranslate="fleetSystemApp.tripAnalysis.expectedVsActualScore"
+            >Expected Vs Actual Score</label
+          >
+          <input
+            type="number"
+            class="form-control"
+            name="expectedVsActualScore"
+            id="field_expectedVsActualScore"
+            data-cy="expectedVsActualScore"
+            formControlName="expectedVsActualScore"
+          />
+        </div>
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban" />&nbsp;<span jhiTranslate="entity.action.cancel">Cancel</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving()"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save" />&nbsp;<span jhiTranslate="entity.action.save">Save</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

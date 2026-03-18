@@ -1,0 +1,62 @@
+{
+  "annotations": {
+    "changelogDate": "20260318220257"
+  },
+  "applications": ["fleetSystem"],
+  "fields": [
+    {
+      "fieldName": "name",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "origin",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "destination",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "plannedStartTime",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "plannedEndTime",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "actualStartTime",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "actualEndTime",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "expectedDistance",
+      "fieldType": "Double"
+    },
+    {
+      "fieldName": "actualDistance",
+      "fieldType": "Double"
+    },
+    {
+      "fieldName": "expectedDuration",
+      "fieldType": "Double"
+    },
+    {
+      "fieldName": "actualDuration",
+      "fieldType": "Double"
+    },
+    {
+      "fieldName": "status",
+      "fieldType": "TripStatus",
+      "fieldValues": "PLANNED,STARTED,IN_PROGRESS,COMPLETED,CANCELLED"
+    }
+  ],
+  "name": "Trip",
+  "relationships": [],
+  "searchEngine": "no"
+}

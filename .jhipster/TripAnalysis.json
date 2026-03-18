@@ -1,0 +1,36 @@
+{
+  "annotations": {
+    "changelogDate": "20260318221457"
+  },
+  "applications": ["fleetSystem"],
+  "documentation": "=========================\\nANALYTICS\\n=========================",
+  "fields": [
+    {
+      "fieldName": "deviationDistance",
+      "fieldType": "Double"
+    },
+    {
+      "fieldName": "deviationTime",
+      "fieldType": "Double"
+    },
+    {
+      "fieldName": "efficiencyScore",
+      "fieldType": "Double"
+    },
+    {
+      "fieldName": "fuelEfficiency",
+      "fieldType": "Double"
+    },
+    {
+      "fieldName": "riskScore",
+      "fieldType": "Double"
+    },
+    {
+      "fieldName": "expectedVsActualScore",
+      "fieldType": "Double"
+    }
+  ],
+  "name": "TripAnalysis",
+  "relationships": [],
+  "searchEngine": "no"
+}

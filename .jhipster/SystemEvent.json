@@ -1,0 +1,39 @@
+{
+  "annotations": {
+    "changelogDate": "20260318221557"
+  },
+  "applications": ["fleetSystem"],
+  "documentation": "=========================\\nGENERIC EVENT LOG (VERY IMPORTANT)\\n=========================",
+  "fields": [
+    {
+      "fieldName": "eventType",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "sourceType",
+      "fieldType": "EventSourceType",
+      "fieldValues": "VEHICLE,DRIVER,TRIP,SENSOR,SYSTEM"
+    },
+    {
+      "fieldName": "sourceId",
+      "fieldType": "Long"
+    },
+    {
+      "fieldName": "timestamp",
+      "fieldType": "Instant",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "description",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "severity",
+      "fieldType": "String"
+    }
+  ],
+  "name": "SystemEvent",
+  "relationships": [],
+  "searchEngine": "no"
+}

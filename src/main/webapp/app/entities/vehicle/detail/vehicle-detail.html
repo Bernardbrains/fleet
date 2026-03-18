@@ -1,0 +1,58 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (vehicle(); as vehicleRef) {
+      <div>
+        <h2 data-cy="vehicleDetailsHeading"><span jhiTranslate="fleetSystemApp.vehicle.detail.title">Vehicle</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ vehicleRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="fleetSystemApp.vehicle.plateNumber">Plate Number</span></dt>
+          <dd>
+            <span>{{ vehicleRef.plateNumber }}</span>
+          </dd>
+          <dt><span jhiTranslate="fleetSystemApp.vehicle.vin">Vin</span></dt>
+          <dd>
+            <span>{{ vehicleRef.vin }}</span>
+          </dd>
+          <dt><span jhiTranslate="fleetSystemApp.vehicle.type">Type</span></dt>
+          <dd>
+            <span>{{ vehicleRef.type }}</span>
+          </dd>
+          <dt><span jhiTranslate="fleetSystemApp.vehicle.capacity">Capacity</span></dt>
+          <dd>
+            <span>{{ vehicleRef.capacity }}</span>
+          </dd>
+          <dt><span jhiTranslate="fleetSystemApp.vehicle.status">Status</span></dt>
+          <dd>
+            <span [jhiTranslate]="'fleetSystemApp.VehicleStatus.' + (vehicleRef.status ?? 'null')">{{
+              { null: '', ACTIVE: 'ACTIVE', IDLE: 'IDLE', MAINTENANCE: 'MAINTENANCE', DECOMMISSIONED: 'DECOMMISSIONED' }[
+                vehicleRef.status ?? 'null'
+              ]
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="fleetSystemApp.vehicle.currentMileage">Current Mileage</span></dt>
+          <dd>
+            <span>{{ vehicleRef.currentMileage }}</span>
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/vehicle', vehicleRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

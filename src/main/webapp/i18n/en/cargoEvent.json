@@ -1,0 +1,27 @@
+{
+  "fleetSystemApp": {
+    "cargoEvent": {
+      "home": {
+        "title": "Cargo Events",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Cargo Event",
+        "createOrEditLabel": "Create or edit a Cargo Event",
+        "notFound": "No Cargo Events found"
+      },
+      "created": "A new Cargo Event is created with identifier {{ param }}",
+      "updated": "A Cargo Event is updated with identifier {{ param }}",
+      "deleted": "A Cargo Event is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Cargo Event {{ id }}?"
+      },
+      "detail": {
+        "title": "Cargo Event"
+      },
+      "id": "ID",
+      "timestamp": "Timestamp",
+      "type": "Type",
+      "quantityChange": "Quantity Change",
+      "location": "Location"
+    }
+  }
+}

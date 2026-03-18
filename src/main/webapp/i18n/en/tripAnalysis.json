@@ -1,0 +1,29 @@
+{
+  "fleetSystemApp": {
+    "tripAnalysis": {
+      "home": {
+        "title": "Trip Analyses",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Trip Analysis",
+        "createOrEditLabel": "Create or edit a Trip Analysis",
+        "notFound": "No Trip Analyses found"
+      },
+      "created": "A new Trip Analysis is created with identifier {{ param }}",
+      "updated": "A Trip Analysis is updated with identifier {{ param }}",
+      "deleted": "A Trip Analysis is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Trip Analysis {{ id }}?"
+      },
+      "detail": {
+        "title": "Trip Analysis"
+      },
+      "id": "ID",
+      "deviationDistance": "Deviation Distance",
+      "deviationTime": "Deviation Time",
+      "efficiencyScore": "Efficiency Score",
+      "fuelEfficiency": "Fuel Efficiency",
+      "riskScore": "Risk Score",
+      "expectedVsActualScore": "Expected Vs Actual Score"
+    }
+  }
+}

@@ -1,0 +1,87 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (trip(); as tripRef) {
+      <div>
+        <h2 data-cy="tripDetailsHeading"><span jhiTranslate="fleetSystemApp.trip.detail.title">Trip</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ tripRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="fleetSystemApp.trip.name">Name</span></dt>
+          <dd>
+            <span>{{ tripRef.name }}</span>
+          </dd>
+          <dt><span jhiTranslate="fleetSystemApp.trip.origin">Origin</span></dt>
+          <dd>
+            <span>{{ tripRef.origin }}</span>
+          </dd>
+          <dt><span jhiTranslate="fleetSystemApp.trip.destination">Destination</span></dt>
+          <dd>
+            <span>{{ tripRef.destination }}</span>
+          </dd>
+          <dt><span jhiTranslate="fleetSystemApp.trip.plannedStartTime">Planned Start Time</span></dt>
+          <dd>
+            <span>{{ tripRef.plannedStartTime | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="fleetSystemApp.trip.plannedEndTime">Planned End Time</span></dt>
+          <dd>
+            <span>{{ tripRef.plannedEndTime | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="fleetSystemApp.trip.actualStartTime">Actual Start Time</span></dt>
+          <dd>
+            <span>{{ tripRef.actualStartTime | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="fleetSystemApp.trip.actualEndTime">Actual End Time</span></dt>
+          <dd>
+            <span>{{ tripRef.actualEndTime | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="fleetSystemApp.trip.expectedDistance">Expected Distance</span></dt>
+          <dd>
+            <span>{{ tripRef.expectedDistance }}</span>
+          </dd>
+          <dt><span jhiTranslate="fleetSystemApp.trip.actualDistance">Actual Distance</span></dt>
+          <dd>
+            <span>{{ tripRef.actualDistance }}</span>
+          </dd>
+          <dt><span jhiTranslate="fleetSystemApp.trip.expectedDuration">Expected Duration</span></dt>
+          <dd>
+            <span>{{ tripRef.expectedDuration }}</span>
+          </dd>
+          <dt><span jhiTranslate="fleetSystemApp.trip.actualDuration">Actual Duration</span></dt>
+          <dd>
+            <span>{{ tripRef.actualDuration }}</span>
+          </dd>
+          <dt><span jhiTranslate="fleetSystemApp.trip.status">Status</span></dt>
+          <dd>
+            <span [jhiTranslate]="'fleetSystemApp.TripStatus.' + (tripRef.status ?? 'null')">{{
+              {
+                null: '',
+                PLANNED: 'PLANNED',
+                STARTED: 'STARTED',
+                IN_PROGRESS: 'IN_PROGRESS',
+                COMPLETED: 'COMPLETED',
+                CANCELLED: 'CANCELLED',
+              }[tripRef.status ?? 'null']
+            }}</span>
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/trip', tripRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

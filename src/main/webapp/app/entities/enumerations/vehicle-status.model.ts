@@ -1,0 +1,9 @@
+export enum VehicleStatus {
+  ACTIVE = 'ACTIVE',
+
+  IDLE = 'IDLE',
+
+  MAINTENANCE = 'MAINTENANCE',
+
+  DECOMMISSIONED = 'DECOMMISSIONED',
+}

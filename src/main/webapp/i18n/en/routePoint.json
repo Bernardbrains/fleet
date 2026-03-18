@@ -1,0 +1,27 @@
+{
+  "fleetSystemApp": {
+    "routePoint": {
+      "home": {
+        "title": "Route Points",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Route Point",
+        "createOrEditLabel": "Create or edit a Route Point",
+        "notFound": "No Route Points found"
+      },
+      "created": "A new Route Point is created with identifier {{ param }}",
+      "updated": "A Route Point is updated with identifier {{ param }}",
+      "deleted": "A Route Point is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Route Point {{ id }}?"
+      },
+      "detail": {
+        "title": "Route Point"
+      },
+      "id": "ID",
+      "sequence": "Sequence",
+      "latitude": "Latitude",
+      "longitude": "Longitude",
+      "expectedArrivalTime": "Expected Arrival Time"
+    }
+  }
+}

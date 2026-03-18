@@ -1,0 +1,46 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (videoEvent(); as videoEventRef) {
+      <div>
+        <h2 data-cy="videoEventDetailsHeading"><span jhiTranslate="fleetSystemApp.videoEvent.detail.title">Video Event</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ videoEventRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="fleetSystemApp.videoEvent.timestamp">Timestamp</span></dt>
+          <dd>
+            <span>{{ videoEventRef.timestamp | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="fleetSystemApp.videoEvent.eventType">Event Type</span></dt>
+          <dd>
+            <span>{{ videoEventRef.eventType }}</span>
+          </dd>
+          <dt><span jhiTranslate="fleetSystemApp.videoEvent.videoUrl">Video Url</span></dt>
+          <dd>
+            <span>{{ videoEventRef.videoUrl }}</span>
+          </dd>
+          <dt><span jhiTranslate="fleetSystemApp.videoEvent.snapshotUrl">Snapshot Url</span></dt>
+          <dd>
+            <span>{{ videoEventRef.snapshotUrl }}</span>
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/video-event', videoEventRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

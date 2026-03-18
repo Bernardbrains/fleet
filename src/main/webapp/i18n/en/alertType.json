@@ -1,0 +1,13 @@
+{
+  "fleetSystemApp": {
+    "AlertType": {
+      "null": "",
+      "DOOR_OPEN": "DOOR_OPEN",
+      "LOAD_CHANGE": "LOAD_CHANGE",
+      "ROUTE_DEVIATION": "ROUTE_DEVIATION",
+      "FUEL_ANOMALY": "FUEL_ANOMALY",
+      "SUSPICIOUS_ACTIVITY": "SUSPICIOUS_ACTIVITY",
+      "GEOFENCE_BREACH": "GEOFENCE_BREACH"
+    }
+  }
+}

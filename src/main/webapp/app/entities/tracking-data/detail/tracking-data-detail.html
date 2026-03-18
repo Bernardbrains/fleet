@@ -1,0 +1,58 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (trackingData(); as trackingDataRef) {
+      <div>
+        <h2 data-cy="trackingDataDetailsHeading"><span jhiTranslate="fleetSystemApp.trackingData.detail.title">Tracking Data</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ trackingDataRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="fleetSystemApp.trackingData.timestamp">Timestamp</span></dt>
+          <dd>
+            <span>{{ trackingDataRef.timestamp | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="fleetSystemApp.trackingData.latitude">Latitude</span></dt>
+          <dd>
+            <span>{{ trackingDataRef.latitude }}</span>
+          </dd>
+          <dt><span jhiTranslate="fleetSystemApp.trackingData.longitude">Longitude</span></dt>
+          <dd>
+            <span>{{ trackingDataRef.longitude }}</span>
+          </dd>
+          <dt><span jhiTranslate="fleetSystemApp.trackingData.speed">Speed</span></dt>
+          <dd>
+            <span>{{ trackingDataRef.speed }}</span>
+          </dd>
+          <dt><span jhiTranslate="fleetSystemApp.trackingData.heading">Heading</span></dt>
+          <dd>
+            <span>{{ trackingDataRef.heading }}</span>
+          </dd>
+          <dt><span jhiTranslate="fleetSystemApp.trackingData.ignitionOn">Ignition On</span></dt>
+          <dd>
+            <span>{{ trackingDataRef.ignitionOn }}</span>
+          </dd>
+          <dt><span jhiTranslate="fleetSystemApp.trackingData.odometer">Odometer</span></dt>
+          <dd>
+            <span>{{ trackingDataRef.odometer }}</span>
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/tracking-data', trackingDataRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

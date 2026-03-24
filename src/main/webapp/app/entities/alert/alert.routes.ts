@@ -8,7 +8,7 @@ import AlertResolve from './route/alert-routing-resolve.service';
 const alertRoute: Routes = [
   {
     path: '',
-    loadComponent: () => import('./list/alert').then(m => m.Alert),
+    loadComponent: () => import('./list/alert').then(m => m.AlertComponent),
     data: {
       defaultSort: `id,${ASC}`,
     },

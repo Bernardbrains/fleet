@@ -4,9 +4,6 @@
 put Sass variables here:
 eg $input-color: red;
 ****************************/
-// Override Bootstrap variables
-@import 'bootstrap-variables';
-// Import Bootstrap source files from node_modules
-@import 'bootstrap/scss/bootstrap';
+@use 'bootstrap/scss/bootstrap' as *;
 
 /* jhipster-needle-scss-add-vendor JHipster will add new css style */

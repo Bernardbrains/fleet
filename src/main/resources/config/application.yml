@@ -95,7 +95,7 @@ spring:
     name: fleetSystem
   docker:
     compose:
-      enabled: true
+      enabled: false # disable auto Docker Compose for local dev; use local Postgres instead
       lifecycle-management: start-only
       file: src/main/docker/services.yml
   profiles:

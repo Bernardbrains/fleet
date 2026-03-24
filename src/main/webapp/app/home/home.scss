@@ -1,23 +1,373 @@
 /* ==========================================================================
-Main page styles
+Fleet System Dashboard Styles
 ========================================================================== */
 
-.hipster {
-  display: inline-block;
-  width: 347px;
-  height: 497px;
-  background: url('../../content/images/jhipster_family_member_1.svg') no-repeat center top;
-  background-size: contain;
+.dashboard-container {
+  padding: 2rem 0;
+  background: #f8f9fa;
+  min-height: 100vh;
 }
 
-/* wait autoprefixer update to allow simple generation of high pixel density media query */
-@media only screen and (-webkit-min-device-pixel-ratio: 2),
-  only screen and (-moz-min-device-pixel-ratio: 2),
-  only screen and (-o-min-device-pixel-ratio: 2/1),
-  only screen and (min-resolution: 192dpi),
-  only screen and (min-resolution: 2dppx) {
-  .hipster {
-    background: url('../../content/images/jhipster_family_member_1.svg') no-repeat center top;
-    background-size: contain;
+/* Welcome Header */
+.welcome-header {
+  margin-bottom: 2rem;
+
+  .dashboard-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #2c3e50;
+    margin-bottom: 0.5rem;
+  }
+
+  .dashboard-subtitle {
+    font-size: 1rem;
+    color: #6c757d;
+    margin: 0;
+  }
+}
+
+/* Metric Cards */
+.metric-card {
+  background: white;
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+
+  &:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    transform: translateY(-2px);
+  }
+
+  .metric-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.5rem;
+
+    &.bg-primary {
+      background: linear-gradient(135deg, #0d6efd, #0a58ca);
+    }
+
+    &.bg-success {
+      background: linear-gradient(135deg, #198754, #156534);
+    }
+
+    &.bg-info {
+      background: linear-gradient(135deg, #0dcaf0, #0aa2c0);
+    }
+
+    &.bg-warning {
+      background: linear-gradient(135deg, #ffc107, #ffb300);
+    }
+
+    &.bg-danger {
+      background: linear-gradient(135deg, #dc3545, #bb2d3b);
+    }
+  }
+
+  .metric-content {
+    flex: 1;
+
+    h3 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: #2c3e50;
+      margin: 0 0 0.25rem 0;
+    }
+
+    .metric-label {
+      font-size: 0.875rem;
+      color: #6c757d;
+      margin: 0 0 0.5rem 0;
+      font-weight: 500;
+    }
+
+    .metric-change {
+      font-size: 0.75rem;
+      font-weight: 600;
+
+      &.text-success {
+        color: #198754;
+      }
+
+      &.text-danger {
+        color: #dc3545;
+      }
+
+      &.text-info {
+        color: #0dcaf0;
+      }
+    }
+  }
+}
+
+/* Card Styling */
+.card {
+  border: none;
+  border-radius: 0.75rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  margin-bottom: 1rem;
+
+  .card-header {
+    background: white;
+    border-bottom: 1px solid #e9ecef;
+    padding: 1.5rem;
+    border-radius: 0.75rem 0.75rem 0 0;
+
+    h5 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #2c3e50;
+      margin: 0 0 0.25rem 0;
+    }
+
+    p {
+      font-size: 0.875rem;
+      color: #6c757d;
+      margin: 0;
+    }
+  }
+
+  .card-body {
+    padding: 1.5rem;
+  }
+}
+
+.chart-card {
+  .chart-container {
+    position: relative;
+    height: 300px;
+    margin: 1rem 0;
+  }
+}
+
+/* Utilization Stats */
+.utilization-stat {
+  .progress {
+    height: 0.5rem;
+    border-radius: 0.25rem;
+    background-color: #e9ecef;
+
+    .progress-bar {
+      border-radius: 0.25rem;
+      transition: width 0.3s ease;
+    }
+  }
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+/* Upcoming Trips List */
+.upcoming-list {
+  .upcoming-item {
+    display: flex;
+    align-items: center;
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid #e9ecef;
+    gap: 1rem;
+    transition: background-color 0.2s ease;
+
+    &:hover {
+      background-color: #f8f9fa;
+    }
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    .trip-date {
+      flex-shrink: 0;
+
+      .date-badge {
+        display: inline-block;
+        background: #e7f1ff;
+        color: #0d6efd;
+        padding: 0.5rem 0.75rem;
+        border-radius: 0.25rem;
+        font-weight: 600;
+        font-size: 0.875rem;
+      }
+    }
+
+    .trip-details {
+      flex: 1;
+      min-width: 0;
+
+      .trip-name {
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: #2c3e50;
+        margin: 0 0 0.25rem 0;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .trip-driver {
+        font-size: 0.875rem;
+        color: #6c757d;
+        margin: 0;
+      }
+    }
+
+    .badge {
+      flex-shrink: 0;
+      font-size: 0.75rem;
+      padding: 0.4rem 0.6rem;
+      font-weight: 500;
+    }
+  }
+}
+
+/* Recent Trips Table */
+.table {
+  margin-bottom: 0;
+
+  tbody {
+    tr {
+      border-bottom: 1px solid #e9ecef;
+      transition: background-color 0.2s ease;
+
+      &:hover {
+        background-color: #f8f9fa;
+      }
+
+      &:last-child {
+        border-bottom: none;
+      }
+
+      td {
+        vertical-align: middle;
+        padding: 1rem 1.5rem;
+
+        .avatar-circle {
+          width: 40px;
+          height: 40px;
+          border-radius: 50%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          color: white;
+          font-weight: 700;
+          font-size: 0.9rem;
+        }
+
+        .trip-route {
+          color: #2c3e50;
+          font-weight: 500;
+        }
+      }
+
+      .badge {
+        font-size: 0.75rem;
+        padding: 0.4rem 0.6rem;
+        font-weight: 500;
+      }
+    }
+  }
+}
+
+/* Alerts & Issues */
+.alerts-list {
+  .alert-item {
+    display: flex;
+    gap: 1rem;
+    padding: 1rem 1.5rem;
+    border-left: 4px solid;
+    border-bottom: 1px solid #e9ecef;
+    transition: background-color 0.2s ease;
+
+    &:hover {
+      background-color: #f8f9fa;
+    }
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    &.warning {
+      border-left-color: #ffc107;
+      background-color: rgba(255, 193, 7, 0.05);
+    }
+
+    &.danger {
+      border-left-color: #dc3545;
+      background-color: rgba(220, 53, 69, 0.05);
+    }
+
+    .alert-icon {
+      flex-shrink: 0;
+      font-size: 1.25rem;
+
+      .alert-item.warning & {
+        color: #ffc107;
+      }
+
+      .alert-item.danger & {
+        color: #dc3545;
+      }
+    }
+
+    .alert-content {
+      flex: 1;
+
+      .alert-type {
+        display: block;
+        color: #2c3e50;
+        font-size: 0.95rem;
+        margin-bottom: 0.25rem;
+      }
+
+      .alert-message {
+        color: #495057;
+        font-size: 0.9rem;
+        margin: 0.25rem 0;
+      }
+    }
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .dashboard-container {
+    padding: 1rem 0;
+  }
+
+  .welcome-header {
+    .dashboard-title {
+      font-size: 1.75rem;
+    }
+
+    .dashboard-subtitle {
+      font-size: 0.9rem;
+    }
+  }
+
+  .metric-card {
+    flex-direction: column;
+    text-align: center;
+    padding: 1rem;
+
+    .metric-content {
+      h3 {
+        font-size: 1.5rem;
+      }
+    }
+  }
+
+  .upcoming-list .upcoming-item,
+  .table tbody tr {
+    padding: 0.75rem 1rem;
+    font-size: 0.9rem;
   }
 }

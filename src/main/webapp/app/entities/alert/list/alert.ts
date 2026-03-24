@@ -8,7 +8,7 @@ import { TranslateModule } from '@ngx-translate/core';
 import { Subscription, combineLatest, filter, tap } from 'rxjs';
 
 import { DEFAULT_SORT_DATA, ITEM_DELETED_EVENT, SORT } from 'app/config/navigation.constants';
-import { Alert } from 'app/shared/alert/alert';
+import { Alert as SharedAlert } from 'app/shared/alert/alert';
 import { AlertError } from 'app/shared/alert/alert-error';
 import { FormatMediumDatetimePipe } from 'app/shared/date';
 import { TranslateDirective } from 'app/shared/language';
@@ -18,14 +18,14 @@ import { AlertDeleteDialog } from '../delete/alert-delete-dialog';
 import { AlertService } from '../service/alert.service';
 
 @Component({
-  selector: 'jhi-alert',
+  selector: 'jhi-alert-list',
   templateUrl: './alert.html',
   imports: [
     RouterLink,
     FormsModule,
     FontAwesomeModule,
     AlertError,
-    Alert,
+    SharedAlert,
     SortDirective,
     SortByDirective,
     TranslateDirective,
@@ -33,7 +33,7 @@ import { AlertService } from '../service/alert.service';
     FormatMediumDatetimePipe,
   ],
 })
-export class Alert implements OnInit {
+export class AlertComponent implements OnInit {
   subscription: Subscription | null = null;
   readonly alerts = signal<IAlert[]>([]);
 
